@@ -44,14 +44,16 @@
 
 <section class="section wrap" style="padding-top:48px">
 <div class="docs">
-<nav aria-label="Docs"><a href="#node">Run a node</a><a href="#mine">Mine from a terminal</a><a href="#chain">The chain</a><a href="#payment">Payments</a><a href="#blocks">Blocks</a><a href="#api">API</a><a href="#peers">Peers</a><a href="#limits">What it is not</a></nav>
+<nav aria-label="Docs"><a href="#node">Run a node</a><a href="#mine">Mine Quartz</a><a href="#chain">The chain</a><a href="#payment">Payments</a><a href="#blocks">Blocks</a><a href="#api">API</a><a href="#peers">Peers</a><a href="#limits">What it is not</a></nav>
 <article>
 
 <h2 id="node">Run a node</h2>
-<pre class="code">git clone &lt;repo&gt; quartz &amp;&amp; cd quartz
+<pre class="code">git clone https://github.com/quartzpq/quartzvault.git quartz &amp;&amp; cd quartz
 npm install
-SEEDS=https://&lt;seed node&gt; PUBLIC_URL=https://&lt;your node&gt; npm run dev</pre>
-<p>Your node downloads the chain from its peers, checks every block and both signatures of every payment itself, and serves the explorer, wallet, miner and faucet on <code>http://127.0.0.1:8787</code>. With no <code>chain.json</code> and no seeds, it starts a fresh development chain with a funded faucet.</p>
+SEEDS=https://quartzpq.xyz npm run dev</pre>
+<p>Your node downloads the chain from its peers, checks every block and both signatures of every payment itself, and serves the explorer, wallet and miner on <code>http://127.0.0.1:8787</code>. The <code>chain.json</code> in the repository is the genesis of the public testnet, so a fresh clone joins the same network as quartzpq.xyz.</p>
+<p>On a Linux server you can install a full seed node, with HTTPS, in one command (Ubuntu or Debian, as root, with a domain pointing at the server):</p>
+<pre class="code">curl -fsSL https://raw.githubusercontent.com/quartzpq/quartzvault/main/deploy/install-node.sh | bash -s -- --domain node.example.org</pre>
 <table class="t"><thead><tr><th>Setting</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>PORT</code>, <code>HOST</code></td><td>Where to listen (default 8787 on 127.0.0.1; put nginx in front for HTTPS)</td></tr>
 <tr><td><code>SEEDS</code></td><td>Comma-separated node URLs to sync from</td></tr>
@@ -61,8 +63,50 @@ SEEDS=https://&lt;seed node&gt; PUBLIC_URL=https://&lt;your node&gt; npm run dev
 <tr><td><code>TRUST_PROXY=1</code></td><td>Read the client address from <code>X-Forwarded-For</code> behind a reverse proxy</td></tr>
 </tbody></table>
 
-<h2 id="mine">Mine from a terminal</h2>
-<pre class="code">npm run miner -- --address 0x&lt;64 hex&gt; --node https://&lt;node&gt; --threads 4</pre>
+<h2 id="mine">Mine Quartz</h2>
+<p>Mining keeps the testnet moving and makes it harder to attack: the more independent miners, the more work anyone would have to outdo to rewrite blocks. Every block pays <strong>10 testnet QVLT</strong> plus its fees. Testnet coins have no value and the chain may be reset.</p>
+
+<h3>1. Get an address</h3>
+<p><a href="/wallet">Make a wallet</a> and copy your address from <em>Receive</em> (0x and 64 characters). It is not a Robinhood Chain or other EVM address.</p>
+
+<h3>2a. In your browser</h3>
+<p>Open the <a href="/miner">miner</a>, paste your address, pick threads and press start. Nothing to install. It stops when you close the tab.</p>
+
+<h3>2b. From a terminal (faster, can run all day)</h3>
+<p>Needs <a href="https://nodejs.org" rel="noopener">Node.js 22</a> or newer, on Windows, macOS or Linux.</p>
+<pre class="code">git clone https://github.com/quartzpq/quartzvault.git quartz &amp;&amp; cd quartz
+npm install
+npm run miner -- --address 0x&lt;your address&gt; --node https://quartzpq.xyz --threads 2</pre>
+<table class="t"><thead><tr><th>Option</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>--address</code></td><td>Where block rewards go. Required</td></tr>
+<tr><td><code>--node</code></td><td>The node that hands out work and receives your blocks. Default <code>http://127.0.0.1:8787</code>; use <code>https://quartzpq.xyz</code> or your own node</td></tr>
+<tr><td><code>--threads</code></td><td>CPU cores to use. Leave one free if you use the computer</td></tr>
+</tbody></table>
+
+<h3>3. Keep it running (Linux)</h3>
+<pre class="code">sudo tee /etc/systemd/system/quartz-miner.service &gt;/dev/null &lt;&lt;'EOF'
+[Unit]
+Description=Quartz miner
+After=network-online.target
+[Service]
+WorkingDirectory=/home/YOU/quartz
+ExecStart=/usr/bin/node tools/miner.js --address 0xYOURADDRESS --node https://quartzpq.xyz --threads 2
+Restart=always
+Nice=10
+[Install]
+WantedBy=multi-user.target
+EOF
+sudo systemctl enable --now quartz-miner</pre>
+<p>On Windows or macOS, leave the terminal window open, or run it with a process manager you already use.</p>
+
+<h3>What to expect</h3>
+<ul class="list">
+<li>A block is found every 30 seconds on average across the whole network. Your share of blocks is roughly your share of the total hashrate shown on the <a href="/explorer">explorer</a>.</li>
+<li>Proof of work is scrypt (N=1024), memory-hard on purpose: a normal CPU is the right tool. There are no pools; each miner works alone.</li>
+<li>Rewards count after 7 confirmations. Check your address on the explorer.</li>
+<li>Mining uses your processor fully on the threads you give it and can warm a laptop. Prefer a desktop or a server you own, and never mine on machines you are not allowed to use.</li>
+<li>If the miner prints connection errors, the node is unreachable; it keeps retrying. Running your own node (above) and pointing <code>--node</code> at it makes you independent of quartzpq.xyz.</li>
+</ul>
 
 <h2 id="chain">The chain</h2>
 <table class="t"><tbody>

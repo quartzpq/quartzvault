@@ -178,13 +178,15 @@ async function syncWith(p) {
 async function syncAll() {
   for (const p of peers.values()) await syncWith(p).catch((e) => { p.ok = false; p.error = String(e.message || e); });
 }
-if (peers.size) {
-  setTimeout(async () => {
-    if (CFG.publicUrl) for (const p of peers.values()) post(p.url, '/api/p2p/hello', { url: CFG.publicUrl }).catch(() => {});
-    await syncAll();
-    setInterval(syncAll, 15_000);
-  }, 500);
-}
+// Always run: peers can also arrive later through /api/p2p/hello, and a node started without
+// SEEDS must still pull blocks from them. Re-announce now and then so a restarted peer relearns us.
+const hello = () => { if (CFG.publicUrl) for (const p of peers.values()) post(p.url, '/api/p2p/hello', { url: CFG.publicUrl }).catch(() => {}); };
+setTimeout(async () => {
+  hello();
+  await syncAll();
+  setInterval(syncAll, 15_000);
+  setInterval(hello, 10 * 60_000);
+}, 500);
 
 // ---------- stats ----------
 function status() {
