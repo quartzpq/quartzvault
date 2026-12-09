@@ -710,3 +710,4 @@ label.checks { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px;
 .stages p a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .docs article ul.list { padding-left: 20px; margin: 10px 0 20px; }
 .docs article ul.list li { margin: 6px 0; }
+.docs table.t td code { white-space: nowrap; overflow-wrap: normal; }
