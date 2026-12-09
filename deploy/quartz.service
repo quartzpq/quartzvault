@@ -1,0 +1,26 @@
+# /etc/systemd/system/quartz.service
+[Unit]
+Description=Quartz post-quantum node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=qvlt
+WorkingDirectory=/opt/quartz
+Environment=NODE_ENV=production
+Environment=PORT=8787
+Environment=HOST=127.0.0.1
+Environment=TRUST_PROXY=1
+Environment=PUBLIC_URL=https://example.org
+# chain.json must be writable by qvlt on a brand-new network; keep it in data/
+# Environment=CHAIN_FILE=/opt/quartz/data/chain.json
+# Environment=SEEDS=https://quartzpq.xyz
+ExecStart=/usr/bin/node node/server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/opt/quartz/data
+
+[Install]
+WantedBy=multi-user.target

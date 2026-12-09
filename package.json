@@ -1,0 +1,20 @@
+{
+  "name": "quartz",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Quartz: a post-quantum proof-of-work chain. Node, explorer, wallet, browser miner, faucet and a break-it demo.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node node/server.js",
+    "start": "NODE_ENV=production node node/server.js",
+    "miner": "node tools/miner.js",
+    "admin-password": "node tools/admin-password.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.5.0",
+    "@noble/post-quantum": "0.5.4",
+    "@scure/bip39": "^2.0.0"
+  }
+}

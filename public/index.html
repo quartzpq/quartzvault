@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quartz: the post-quantum proof-of-work chain</title>
+<meta name="description" content="A proof-of-work layer 1 where every payment carries two post-quantum signatures, ML-DSA-65 and SLH-DSA.">
+<meta property="og:title" content="Quartz: the post-quantum proof-of-work chain">
+<meta property="og:description" content="A proof-of-work layer 1 where every payment carries two post-quantum signatures, ML-DSA-65 and SLH-DSA.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/img/og.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@400..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/core.js"></script>
+<script type="module" src="/js/chrome.js"></script>
+<script type="module" src="/js/home.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+
+<section class="bento wrap" aria-labelledby="hero-title">
+  <div class="tile tile-mark" aria-hidden="true">
+    <div class="giant" data-letters="QVLT"></div>
+    <img class="emblem" src="/img/emblem.webp" alt="" width="800" height="800" decoding="async">
+  </div>
+
+  <div class="meta">
+    <p>Quartz<br>Post-quantum<br>proof of work</p>
+    <p>Every payment signed<br>twice, with two kinds<br>of maths</p>
+  </div>
+
+  <div class="tile tile-pass" id="pass">
+    <canvas data-chrome="ribbon" data-seed="2" data-zoom="1.05" data-yaw="2.2" data-pitch="-0.9" aria-hidden="true"></canvas>
+    <a class="pass" id="pass-link" href="/explorer">
+      <div class="pass-top"><img src="/img/logo-64.png" alt="" width="22" height="22"><span>Latest block</span><span class="chip-mark" aria-hidden="true"></span></div>
+      <div class="pass-sym" id="pass-h">#&nbsp;·&nbsp;·&nbsp;·</div>
+      <div class="pass-note mono" id="pass-hash">Connecting to the node…</div>
+      <div class="pass-foot"><span id="pass-tx">–</span><span id="pass-at">–</span></div>
+    </a>
+  </div>
+
+  <div class="tile tile-poster">
+    <h1 class="poster-title" id="hero-title"><span>Quartz</span><span class="sr">: the post-quantum proof-of-work chain</span></h1>
+    <canvas data-chrome="ribbon" data-seed="1" data-zoom="0.95" aria-hidden="true"></canvas>
+    <div class="poster-foot">
+      <p>Two signatures<br>every payment<br>ML-DSA × SLH-DSA</p>
+      <small>Built for the<br>quantum era</small>
+    </div>
+  </div>
+
+  <div class="tile tile-screen">
+    <div class="screen">
+      <p class="screen-k">Welcome</p>
+      <p class="screen-v">To the testnet</p>
+      <p class="screen-n" style="font-size:13px;color:var(--text-2);margin-top:16px">A layer 1 where every payment carries a lattice signature and a hash signature. Make a wallet, get free coins, mine in your browser.</p>
+      <div class="flex mt-16" style="gap:8px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="/wallet">Open the wallet</a>
+        <a class="btn btn-ghost" href="/faucet">Get free coins</a>
+      </div>
+      <p class="screen-n">Testnet coins have no value.</p>
+    </div>
+  </div>
+
+  <div class="tile tile-ca" id="ca">
+    <span class="ca-label">$<span data-token>QVLT</span> CA · <span data-token-chain>Robinhood Chain</span></span>
+    <code class="ca-addr" id="ca-addr">Announced at launch. Only trust the address shown here and on our X account.</code>
+    <div class="ca-act">
+      <button type="button" class="btn btn-primary" id="ca-copy" disabled>Copy CA</button>
+      <a class="btn btn-ghost" id="ca-exp" target="_blank" rel="noopener" hidden>Explorer ↗</a>
+    </div>
+  </div>
+
+  <div class="tile tile-banner">
+    <canvas data-chrome="ribbon" data-seed="3" data-zoom="1.25" data-yaw="0.4" data-pitch="-1.1" aria-hidden="true"></canvas>
+    <h2>Signed twice<br>mined by anyone</h2>
+    <ul>
+      <li>ML-DSA-65<br>lattice maths, FIPS 204</li>
+      <li>SLH-DSA-SHA2-128s<br>hash-based, FIPS 205</li>
+      <li>Memory-hard scrypt proof of work, so ordinary processors can take part</li>
+      <li>Open code<br>run your own node</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap" aria-label="Live network">
+  <dl class="stats" id="stats">
+    <div class="stat"><dt>Blocks</dt><dd data-k="height">…</dd><span>Each one checked by every node</span></div>
+    <div class="stat"><dt>Hashrate</dt><dd data-k="hashrate">…</dd><span>All miners together</span></div>
+    <div class="stat"><dt>Payments, 24 h</dt><dd data-k="payments_24h">…</dd><span><b data-k="mempool">…</b> waiting for a block</span></div>
+    <div class="stat"><dt>Accounts holding QVLT</dt><dd data-k="holders">…</dd><span><b data-k="supply">…</b> QVLT in circulation</span></div>
+  </dl>
+</section>
+
+<section class="section wrap" id="network" aria-labelledby="net-title">
+  <div class="section-head">
+    <span class="eyebrow">Network</span>
+    <h2 class="h2" id="net-title">Every block<br><span class="grad">chained to the one before</span></h2>
+    <p class="sub">Live from the testnet. Each block names the hash of its parent, so changing anything old breaks every block after it.</p>
+  </div>
+  <div class="chainstrip" id="strip" aria-live="polite"><p class="muted">Loading blocks…</p></div>
+  <p class="center mt-24"><a class="btn btn-ghost" href="/explorer">Open the explorer →</a></p>
+</section>
+
+<section class="section wrap" aria-labelledby="two-title">
+  <div class="section-head">
+    <span class="eyebrow">Two signatures</span>
+    <h2 class="h2" id="two-title">Two locks<br><span class="grad">on every payment</span></h2>
+    <p class="sub">Every payment is signed with a lattice key and a hash key. Every node checks both. If either fails, the payment never reaches a block.</p>
+  </div>
+  <div class="grid g2">
+    <div class="card card-glow"><span class="cap">FIPS 204 · lattice</span><h3 class="mt-16">ML-DSA-65</h3><p>Built on hard problems in high-dimensional lattices. Small and fast to make and check. Its signature is <b>3,309 bytes</b>.</p></div>
+    <div class="card card-glow"><span class="cap">FIPS 205 · hash-based</span><h3 class="mt-16">SLH-DSA-SHA2-128s</h3><p>Needs nothing but SHA-256. Larger and slower to make, at <b>7,856 bytes</b>, but it still stands if lattices ever fall.</p></div>
+  </div>
+</section>
+
+<section class="section wrap" id="apps" aria-labelledby="apps-title">
+  <div class="section-head">
+    <span class="eyebrow">Testnet apps</span>
+    <h2 class="h2" id="apps-title">Six things<br><span class="grad">open today</span></h2>
+    <p class="sub">Make a wallet, get free coins, mine them in your browser or a terminal, and look every payment up. Testnet coins have no value and the chain may be reset.</p>
+  </div>
+  <div class="grid g3 apps">
+    <a class="card" href="/explorer"><span class="cap">01</span><h3 class="mt-16">Explorer</h3><p>Look up any block, payment or address, live as blocks arrive.</p><span class="go">Open</span></a>
+    <a class="card" href="/wallet"><span class="cap">02</span><h3 class="mt-16">Wallet</h3><p>Both keys are made and kept on your device. 24 words bring them back.</p><span class="go">Open</span></a>
+    <a class="card" href="/miner"><span class="cap">03</span><h3 class="mt-16">Miner</h3><p>Mine testnet QVLT with your browser's processor. No download.</p><span class="go">Open</span></a>
+    <a class="card" href="/faucet"><span class="cap">04</span><h3 class="mt-16">Faucet</h3><p>Free testnet coins for your address once a day, signed twice like every payment.</p><span class="go">Open</span></a>
+    <a class="card" href="/proof"><span class="cap">05</span><h3 class="mt-16">Break it</h3><p>Take a real payment, flip a single bit, and watch both checks refuse it.</p><span class="go">Open</span></a>
+    <a class="card" href="/docs"><span class="cap">06</span><h3 class="mt-16">Run a node</h3><p>One Node.js process keeps the chain, checks both signatures and serves this site.</p><span class="go">Read</span></a>
+  </div>
+</section>
+
+<section class="section wrap" id="anatomy" aria-labelledby="anat-title">
+  <div class="section-head">
+    <span class="eyebrow">Anatomy of a payment</span>
+    <h2 class="h2" id="anat-title">Two locks<br><span class="grad">one message</span></h2>
+    <p class="sub">Both signatures cover the same bytes: a label, the network's name, its genesis id and the payment itself. A signature made for one network can't be used on another.</p>
+  </div>
+  <div class="card anat">
+    <div class="anat-top"><span class="cap">First payment from an address</span><span class="anat-total"><b>13,239</b> bytes</span></div>
+    <div class="anat-bar" role="img" aria-label="Payment bytes: 90 payment, 1,984 public keys, 3,309 ML-DSA signature, 7,856 SLH-DSA signature">
+      <span class="a-body" style="flex:90"></span><span class="a-keys" style="flex:1984"></span><span class="a-ml" style="flex:3309"></span><span class="a-slh" style="flex:7856"></span>
+    </div>
+    <dl class="anat-legend">
+      <div><dt><i class="a-body"></i>Payment</dt><dd>from, to, amount, fee, nonce · 90 bytes</dd></div>
+      <div><dt><i class="a-keys"></i>Public keys</dt><dd>sent once, with an address's first payment · 1,984 bytes</dd></div>
+      <div><dt><i class="a-ml"></i>ML-DSA-65</dt><dd>lattice signature · 3,309 bytes</dd></div>
+      <div><dt><i class="a-slh"></i>SLH-DSA</dt><dd>hash signature · 7,856 bytes</dd></div>
+    </dl>
+    <pre class="code mt-24">signed bytes = "QVLT-TX1\n" ‖ network name ‖ 0x00 ‖ genesis id ‖ payment
+address      = sha256("QVLT-ADDR1" ‖ ML-DSA public key ‖ SLH-DSA public key)</pre>
+  </div>
+</section>
+
+<section class="section wrap" id="work" aria-labelledby="work-title">
+  <div class="section-head">
+    <span class="eyebrow">Proof of work</span>
+    <h2 class="h2" id="work-title">Work anyone<br><span class="grad">can check</span></h2>
+    <p class="sub">A block only counts if its fingerprint starts with enough zeros. The only way to find one is to keep trying. Mine a block, then change an old payment and watch the chain break after it.</p>
+  </div>
+  <div class="card pow">
+    <div class="pow-chain" id="pow-chain"></div>
+    <div class="flex mt-24" style="gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="btn btn-primary" id="pow-mine">Mine the next block</button>
+      <button class="btn btn-ghost" id="pow-tamper">Change an old payment</button>
+      <button class="btn btn-ghost" id="pow-reset">Reset</button>
+      <span class="mono small faint" id="pow-tries">0 tries</span>
+    </div>
+    <p class="small faint mt-16">Your browser really does this work with SHA-256, looking for a fingerprint that starts with 000. It's a practice chain: nothing is sent anywhere. The real chain uses scrypt.</p>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="why-title">
+  <div class="section-head">
+    <span class="eyebrow">Why two</span>
+    <h2 class="h2" id="why-title">Ready before<br><span class="grad">the quantum computer is</span></h2>
+    <p class="sub">A large enough quantum computer could work out the secret key behind most wallets today. None can yet. Quartz signs every payment with two newer schemes, so a thief would have to break both kinds of maths at once.</p>
+  </div>
+  <div class="grid g3">
+    <div class="card"><span class="cap">Lattice-based</span><h3 class="mt-16">Small and fast</h3><p>ML-DSA-65 rests on hard problems in high-dimensional lattices, standardised by NIST.</p></div>
+    <div class="card"><span class="cap">Hash-based</span><h3 class="mt-16">Nothing but SHA-256</h3><p>If lattices ever fall, SLH-DSA still has to agree before a payment moves.</p></div>
+    <div class="card"><span class="cap">Fair mining</span><h3 class="mt-16">Memory-hard scrypt</h3><p>Built so ordinary processors can take part, not just special machines.</p></div>
+  </div>
+  <p class="center mt-24"><a class="btn btn-ghost" href="/proof">Watch a signature fail</a> <a class="btn btn-ghost" href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">NIST's standards ↗</a></p>
+</section>
+
+<section class="section wrap" id="roadmap" aria-labelledby="road-title">
+  <div class="section-head">
+    <span class="eyebrow">Roadmap</span>
+    <h2 class="h2" id="road-title">The road<br><span class="grad">to mainnet</span></h2>
+    <p class="sub">Each stage opens when the one before it works. Dates are announced when they're real.</p>
+  </div>
+  <ol class="stages">
+    <li><b>I</b><div><h3>Testnet node and explorer</h3><p>The chain, both signature checks, and an explorer that reads it live.</p></div><span class="tag v-early">Live</span></li>
+    <li><b>II</b><div><h3>Wallet, faucet and miner</h3><p>Make an account in the browser, get free coins, mine in a tab or a terminal.</p></div><span class="tag v-early">Live</span></li>
+    <li id="stage-token"><b>III</b><div><h3>$<span data-token>QVLT</span> on Robinhood Chain</h3><p id="stage-token-text">The token launches first, with its contract address shown on this page.</p></div><span class="tag v-late" id="stage-token-tag">At launch</span></li>
+    <li><b>IV</b><div><h3>Public seed nodes</h3><p>Independent nodes find each other through a seed and check every block themselves.</p></div><span class="tag v-late">Next</span></li>
+    <li><b>V</b><div><h3>Post-quantum node links</h3><p>Links between nodes encrypted with ML-KEM-768 and X25519 together.</p></div><span class="tag">Before mainnet</span></li>
+    <li><b>VI</b><div><h3>Outside review</h3><p>Independent reviewers check the chain, the wallet and the bridge.</p></div><span class="tag">Before real money</span></li>
+    <li><b>VII</b><div><h3>Mainnet and the bridge</h3><p>Real coins once enough independent miners run, and a one-way bridge from the token.</p></div><span class="tag">Last</span></li>
+  </ol>
+</section>
+
+<section class="section wrap" id="token" aria-labelledby="token-title">
+  <div class="section-head">
+    <span class="eyebrow">$<span data-token>QVLT</span></span>
+    <h2 class="h2" id="token-title">The token first<br><span class="grad">the chain follows</span></h2>
+    <p class="sub">$<span data-token>QVLT</span> launches as a token on Robinhood Chain. When Quartz's mainnet is live, a one-way bridge swaps it for coins on Quartz's own chain.</p>
+  </div>
+  <div class="card card-glow ca-box">
+    <span class="cap">Contract address · <span data-token-chain>Robinhood Chain</span></span>
+    <code class="ca-addr mt-8" data-ca-text>Announced at launch</code>
+    <p class="small faint mt-8">Only trust the address shown here and on our X account. A Robinhood Chain address is 0x and 40 characters; a Quartz address is 0x and 64. Never mix them up.</p>
+  </div>
+  <div class="grid g3 mt-16">
+    <div class="card"><span class="cap">Where</span><h3 class="mt-16">Robinhood Chain</h3><p>Where $<span data-token>QVLT</span> trades first: an Ethereum-compatible layer 2.</p></div>
+    <div class="card"><span class="cap">How</span><h3 class="mt-16">One way</h3><p>Tokens lock in a vault for good. Coins arrive on Quartz.</p></div>
+    <div class="card"><span class="cap">When</span><h3 class="mt-16">After mainnet</h3><p>The bridge opens once Quartz's chain is live and reviewed.</p></div>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="faq-title">
+  <div class="section-head">
+    <span class="eyebrow">Questions</span>
+    <h2 class="h2" id="faq-title">Questions<br><span class="grad">people ask</span></h2>
+  </div>
+  <div class="faq">
+    <details><summary>Can I use Quartz today?</summary><p>Yes, on the public testnet. Make a wallet, ask the faucet for coins and send them. Testnet coins have no value and the chain may be reset.</p></details>
+    <details><summary>Can I run a node?</summary><p>Yes. With Node.js 22 or later, get the code, run <code>npm install</code>, then <code>SEEDS=&lt;seed url&gt; npm run dev</code>. Your node downloads the chain and checks every block and both signatures of every payment itself. See the <a href="/docs">docs</a>.</p></details>
+    <details><summary>Can I mine it?</summary><p>Yes. Open the <a href="/miner">miner</a>, paste your address and press start. Your browser runs scrypt in background threads and sends each block it finds to the node. From a terminal: <code>npm run miner -- --address 0x…</code>.</p></details>
+    <details><summary>Can quantum computers break my wallet now?</summary><p>No known quantum computer can. Quartz is built so you're ready before one can: every payment needs both a lattice signature and a hash-based one.</p></details>
+    <details><summary>Who holds my keys?</summary><p>You do. Both keys are made in your browser, locked with your password and kept on your device. The node never sees them. Your 24 words bring them back on any device.</p></details>
+    <details><summary>Why are payments so big?</summary><p>Post-quantum signatures are larger than today's: about 11 KB for both. A payment that carries its public keys is 13,239 bytes; later ones leave the keys out and are 11,255.</p></details>
+    <details><summary>Is the $QVLT token the same as a Quartz address?</summary><p>No. The token lives on Robinhood Chain, where addresses are 0x and 40 characters. Quartz's own addresses are 0x and 64 characters. Don't send testnet coins to a Robinhood Chain address, or tokens to a Quartz one.</p></details>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "qvlt-testnet-1",
+  "time": 1796808470280,
+  "alloc": [
+    {
+      "address": "0xeb8e7cb931501d6934df54e53b13d318a1dd31f8627ae03271e8d0bfb02d9512",
+      "amount": "100000000000000",
+      "note": "faucet"
+    }
+  ],
+  "seeds": []
+}

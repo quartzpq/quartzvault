@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miner · Quartz</title>
+<meta name="description" content="Mine Quartz testnet coins with scrypt in your browser. No download.">
+<meta property="og:title" content="Miner · Quartz">
+<meta property="og:description" content="Mine Quartz testnet coins with scrypt in your browser. No download.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/img/og.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@400..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/core.js"></script>
+<script type="module" src="/js/chrome.js"></script>
+<script type="module" src="/js/miner.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<section class="page-bento wrap">
+  <div class="tile tile-head">
+    <div class="head-in">
+      <span class="eyebrow">Miner</span>
+      <h1 class="h1">Mine with the computer<br><span class="grad">you already have</span></h1>
+      <p class="lede">Your browser runs the chain's scrypt in background threads, asks the node for work and sends back every block it finds. Each block pays 10 testnet QVLT plus fees to your address.</p>
+    </div>
+    <div class="head-meta"><span>scrypt N=1024 r=1 p=1</span><span>No download</span></div>
+  </div>
+  <div class="tile tile-side" aria-hidden="true">
+    <div class="giant" data-letters="MINE"></div>
+    <canvas data-chrome="ribbon" data-seed="3" data-zoom="1.05" data-yaw="2.2" data-pitch="-0.7"></canvas>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="grid g2" style="align-items:start">
+    <div class="card card-glow">
+      <div class="field">
+        <label for="ma">Mine to this address</label>
+        <input id="ma" class="mono" autocomplete="off" spellcheck="false" placeholder="0x… (64 characters)">
+      </div>
+      <div class="row mt-16">
+        <span class="small">Threads</span>
+        <div class="stepper"><button type="button" id="tminus" aria-label="Fewer threads">−</button><output id="tcount">1</output><button type="button" id="tplus" aria-label="More threads">+</button></div>
+      </div>
+      <label class="checks mt-16"><input type="checkbox" id="bg" checked> Keep mining while this tab is in the background</label>
+      <button class="btn btn-primary btn-lg mt-16" id="mbtn" style="width:100%">Start mining</button>
+      <p class="small faint mt-8">Need an address? <a href="/wallet">Make a wallet</a>. Mining uses your processor and may warm your computer. It stops when you close the tab. Prefer a terminal? <code>npm run miner -- --address 0x…</code></p>
+    </div>
+    <div>
+      <div class="card miner-dash">
+        <div class="row"><span class="tag" id="mstate">Not mining</span><span class="mono faint" id="mclock">0:00</span></div>
+        <p class="hashrate" id="mrate">0 H/s</p>
+        <dl class="stats s2 flat">
+          <div class="stat"><dt>Tries</dt><dd id="mtries">0</dd></div>
+          <div class="stat"><dt>Blocks found</dt><dd id="mfound">0</dd></div>
+          <div class="stat"><dt>Expected time a block</dt><dd id="meta">–</dd></div>
+          <div class="stat"><dt>Your share now</dt><dd id="mshare">–</dd></div>
+        </dl>
+        <p class="small faint mt-16">Working on block <b id="mheight">–</b> · difficulty <b id="mdiff">–</b></p>
+      </div>
+      <div class="card mt-16"><h2>Blocks you found</h2><div id="mlist"><p class="muted">None yet. With a few threads, a block takes minutes on the testnet.</p></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

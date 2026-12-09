@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs · Quartz</title>
+<meta name="description" content="Run a Quartz node, mine from a terminal, and read the post-quantum chain protocol and API.">
+<meta property="og:title" content="Docs · Quartz">
+<meta property="og:description" content="Run a Quartz node, mine from a terminal, and read the post-quantum chain protocol and API.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/img/og.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@400..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/core.js"></script>
+<script type="module" src="/js/chrome.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<section class="page-bento wrap">
+  <div class="tile tile-head">
+    <div class="head-in">
+      <span class="eyebrow">Docs</span>
+      <h1 class="h1">Run a node<br><span class="grad">read the protocol</span></h1>
+      <p class="lede">One Node.js process keeps the chain, checks both signatures of every payment, hands work to miners and serves this site. Everything below is in the code.</p>
+    </div>
+    <div class="head-meta"><span>Node.js 22 or later</span><span>Plain HTTP API</span></div>
+  </div>
+  <div class="tile tile-side" aria-hidden="true">
+    <div class="giant" data-letters="DOCS"></div>
+    <img class="emblem" src="/img/emblem.webp" alt="" width="800" height="800" decoding="async">
+  </div>
+</section>
+
+<section class="section wrap" style="padding-top:48px">
+<div class="docs">
+<nav aria-label="Docs"><a href="#node">Run a node</a><a href="#mine">Mine from a terminal</a><a href="#chain">The chain</a><a href="#payment">Payments</a><a href="#blocks">Blocks</a><a href="#api">API</a><a href="#peers">Peers</a><a href="#limits">What it is not</a></nav>
+<article>
+
+<h2 id="node">Run a node</h2>
+<pre class="code">git clone &lt;repo&gt; quartz &amp;&amp; cd quartz
+npm install
+SEEDS=https://&lt;seed node&gt; PUBLIC_URL=https://&lt;your node&gt; npm run dev</pre>
+<p>Your node downloads the chain from its peers, checks every block and both signatures of every payment itself, and serves the explorer, wallet, miner and faucet on <code>http://127.0.0.1:8787</code>. With no <code>chain.json</code> and no seeds, it starts a fresh development chain with a funded faucet.</p>
+<table class="t"><thead><tr><th>Setting</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>PORT</code>, <code>HOST</code></td><td>Where to listen (default 8787 on 127.0.0.1; put nginx in front for HTTPS)</td></tr>
+<tr><td><code>SEEDS</code></td><td>Comma-separated node URLs to sync from</td></tr>
+<tr><td><code>PUBLIC_URL</code></td><td>Your node's public URL, announced to peers so they can push blocks to you</td></tr>
+<tr><td><code>DATA_DIR</code>, <code>CHAIN_FILE</code></td><td>Where blocks are stored (<code>data/</code>) and the network's genesis spec (<code>chain.json</code>)</td></tr>
+<tr><td><code>FAUCET_MNEMONIC</code></td><td>24 words of the faucet wallet. Only the node that runs the faucet needs it</td></tr>
+<tr><td><code>TRUST_PROXY=1</code></td><td>Read the client address from <code>X-Forwarded-For</code> behind a reverse proxy</td></tr>
+</tbody></table>
+
+<h2 id="mine">Mine from a terminal</h2>
+<pre class="code">npm run miner -- --address 0x&lt;64 hex&gt; --node https://&lt;node&gt; --threads 4</pre>
+
+<h2 id="chain">The chain</h2>
+<table class="t"><tbody>
+<tr><td>Block time</td><td>30 seconds on average. Difficulty follows the last 20 blocks and moves at most 1.5× per block</td></tr>
+<tr><td>Proof of work</td><td><code>scrypt(header, header, N=1024, r=1, p=1, 32 bytes)</code> must not exceed the block's target</td></tr>
+<tr><td>Reward</td><td>10 QVLT per block plus every fee in it. 1 QVLT = 10<sup>8</sup> units</td></tr>
+<tr><td>Fork choice</td><td>The branch with the most total work wins; payments from blocks that leave the main chain go back to the mempool</td></tr>
+<tr><td>Final</td><td>7 confirmations</td></tr>
+<tr><td>Accounts</td><td>Balance and nonce per address. An address's first payment carries both public keys; later ones leave them out</td></tr>
+</tbody></table>
+
+<h2 id="payment">Payments</h2>
+<pre class="code">body    = version(1) from(32) to(32) amount(8) fee(8) nonce(8)          89 bytes
+signed  = "QVLT-TX1\n" ‖ network name ‖ 0x00 ‖ genesis hash ‖ body
+raw     = body ‖ flags(1) ‖ [ml_pk(1952) ‖ slh_pk(32)] ‖ ml_sig(3309) ‖ slh_sig(7856)
+id      = sha256(raw)
+address = "0x" ‖ hex(sha256("QVLT-ADDR1" ‖ ml_pk ‖ slh_pk))</pre>
+<p>Both signatures cover the same bytes. A node refuses a payment unless both verify, the keys hash to the sender's address, the nonce is the next one, and the balance covers amount plus fee. Wallet keys come from 24 BIP-39 words: ML-DSA-65 from <code>sha256("qvlt/ml-dsa-65" ‖ seed)</code>, SLH-DSA from the first 48 bytes of <code>sha512("qvlt/slh-dsa-sha2-128s" ‖ seed)</code>.</p>
+
+<h2 id="blocks">Blocks</h2>
+<pre class="code">header = version(1) height(8) prev(32) time_ms(8) target(32) payment_root(32) miner(32) nonce(8)   153 bytes
+hash   = sha256(sha256(header))
+root   = merkle over payment ids: leaf sha256(0x00 ‖ id), node sha256(0x01 ‖ left ‖ right)</pre>
+
+<h2 id="api">API</h2>
+<p>JSON over HTTP, CORS open. Amounts are strings of base units.</p>
+<div class="ep"><span class="m">GET</span>/api/status · /api/chain</div><p>Height, hashrate, difficulty, payments in 24 hours, holders, supply; and the network's name, genesis and rules.</p>
+<div class="ep"><span class="m">GET</span>/api/blocks?before=&amp;limit= · /api/block/{height|hash}</div>
+<div class="ep"><span class="m">GET</span>/api/txs · /api/tx/{id}?raw=1 · /api/mempool</div>
+<div class="ep"><span class="m">GET</span>/api/address/{address} · /api/keys/{address}</div><p>Balance, spendable, next nonce and activity; and an address's public keys once it has sent a payment.</p>
+<div class="ep"><span class="m">GET</span>/api/search?q=</div>
+<div class="ep"><span class="m post">POST</span>/api/tx {"raw": "&lt;hex&gt;"}</div><p>Submit a signed payment. Refused with a reason if either signature fails.</p>
+<div class="ep"><span class="m">GET</span>/api/work?address= · <span class="m post">POST</span>/api/submit {"job", "nonce"}</div><p>Mining: a 153-byte header with nonce zero and its target; send back the nonce that meets it.</p>
+<div class="ep"><span class="m">GET</span>/api/faucet · <span class="m post">POST</span>/api/faucet {"address"}</div>
+
+<h2 id="peers">Peers</h2>
+<p>Nodes talk plain HTTP: <code>GET /api/tip</code> and <code>/api/raw/blocks?from=</code> to sync, <code>POST /api/p2p/block</code> and <code>/api/p2p/tx</code> to push, <code>POST /api/p2p/hello</code> to announce. A node only accepts peers on the same genesis.</p>
+
+<h2 id="limits">What it is not</h2>
+<p>This is a testnet. Coins have no value and the chain may be reset. Node links are not yet encrypted with ML-KEM, and nothing here has had an outside review. Don't use it for anything real.</p>
+</article>
+</div>
+</section>
+
+</main>
+</body>
+</html>

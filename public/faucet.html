@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faucet · Quartz</title>
+<meta name="description" content="Free Quartz testnet coins, signed with ML-DSA and SLH-DSA like every payment.">
+<meta property="og:title" content="Faucet · Quartz">
+<meta property="og:description" content="Free Quartz testnet coins, signed with ML-DSA and SLH-DSA like every payment.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/img/og.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@400..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/core.js"></script>
+<script type="module" src="/js/chrome.js"></script>
+<script type="module" src="/js/faucet.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<section class="page-bento wrap">
+  <div class="tile tile-head">
+    <div class="head-in">
+      <span class="eyebrow">Faucet</span>
+      <h1 class="h1">Free testnet coins<br><span class="grad">signed twice</span></h1>
+      <p class="lede">Paste your address and the faucet sends you 2 testnet QVLT, signed with ML-DSA and SLH-DSA like every payment. Once a day for each address. Testnet coins have no value.</p>
+    </div>
+    <div class="head-meta"><span>Once a day</span><span>Seven confirmations make it final</span></div>
+  </div>
+  <div class="tile tile-side" aria-hidden="true">
+    <div class="giant" data-letters="FREE"></div>
+    <img class="emblem" src="/img/emblem.webp" alt="" width="800" height="800" decoding="async">
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="grid g2" style="align-items:start">
+    <div class="card card-glow">
+      <form id="ff" class="field">
+        <label for="fa">Your Quartz address</label>
+        <input id="fa" class="mono" autocomplete="off" spellcheck="false" placeholder="0x… (64 characters)" required>
+        <button class="btn btn-primary btn-lg mt-16" id="fbtn" type="submit" style="width:100%">Send me 2 QVLT</button>
+        <p class="small faint mt-8">No address yet? <a href="/wallet">Make a wallet</a> first. Signing takes a few seconds: SLH-DSA is slow on purpose.</p>
+      </form>
+      <div id="fdone" hidden>
+        <span class="eyebrow">On its way</span>
+        <h2 id="fwhat">2 QVLT</h2>
+        <p class="muted" id="fstate">Waiting for the next block. Seven confirmations make it final.</p>
+        <div class="flex mt-16" style="gap:8px;flex-wrap:wrap"><a class="btn btn-ghost" id="ftx" href="/explorer">See it in the explorer →</a><a class="btn btn-ghost" href="/wallet">Open the wallet</a></div>
+      </div>
+    </div>
+    <div>
+      <dl class="stats s2" id="fstats">
+        <div class="stat"><dt>In the faucet</dt><dd data-k="balance">…</dd><span>QVLT left to give</span></div>
+        <div class="stat"><dt>Gifts, 24 h</dt><dd data-k="gifts">…</dd><span>One per address a day</span></div>
+        <div class="stat"><dt>Next block</dt><dd data-k="next">…</dd><span>About every 30 seconds</span></div>
+        <div class="stat"><dt>Faucet address</dt><dd data-k="addr" class="mono small-dd">…</dd><span><a id="faddr" href="/explorer">See its payments →</a></span></div>
+      </dl>
+      <div class="card mt-16"><h2>Latest gifts</h2><div id="gifts"><p class="muted">Loading…</p></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
