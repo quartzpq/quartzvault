@@ -1,7 +1,7 @@
 import * as P from './protocol.js';
 import { api, $, num, short, link, toast } from './core.js';
 
-let original = null, raw = null, keys = null, network = null, flips = [], skip = 0;
+let original = null, raw = null, keys = null, network = null, flips = [], skip = 0, sample = false;
 const cvs = $('#bytes'), ctx = cvs.getContext('2d');
 const COLORS = { body: '#ffffff', keys: '#5a5a5a', ml: '#b4b4b4', slh: '#7c7c7c', flip: '#ff5d73' };
 let layout = { cols: 0, size: 0 };
@@ -47,7 +47,9 @@ function check() {
   const r = P.verifySigs(network, t, mlPk, slhPk);
   set('#v-ml', r.ml && addrOk, !addrOk ? 'keys no longer match the address' : '');
   set('#v-slh', r.slh && addrOk, !addrOk ? 'keys no longer match the address' : '');
-  if (!flips.length) return msg(true, `A real payment of ${P.fmt(t.amount)} QVLT. Both locks hold. Click any square to flip a bit.`);
+  if (!flips.length) return msg(true, sample
+    ? `The chain has no payments yet, so your browser just signed a sample payment of ${P.fmt(t.amount)} QVLT with fresh keys. Both locks hold. Click any square to flip a bit.`
+    : `A real payment of ${P.fmt(t.amount)} QVLT. Both locks hold. Click any square to flip a bit.`);
   const f = flips[flips.length - 1];
   const where = { body: 'the payment itself', keys: 'a public key', ml: 'the ML-DSA signature', slh: 'the SLH-DSA signature' }[region(f.i, original[P.TX_BODY] === 1)];
   const both = r.ml && r.slh && addrOk;
@@ -61,21 +63,42 @@ function flip(i, bit = Math.floor(Math.random() * 8)) {
   draw(); check();
 }
 
+// fallback for a brand-new chain: a throwaway payment signed in a worker (SLH-DSA signing takes a moment)
+function signSample(chain) {
+  return new Promise((resolve, reject) => {
+    const w = new Worker('/js/proof-worker.js', { type: 'module' });
+    w.onmessage = ({ data }) => { w.terminate(); data.error ? reject(new Error(data.error)) : resolve({ id: data.id, raw: data.raw, height: null }); };
+    w.onerror = (e) => { w.terminate(); reject(new Error(e.message || 'Could not sign a sample payment')); };
+    w.postMessage({ chain: { name: chain.name, genesis: chain.genesis } });
+  });
+}
+
 async function load(id) {
   $('#pmsg').textContent = 'Taking a payment from the chain…';
   try {
     let d;
-    if (id) { const t = await api(`/api/tx/${id}?raw=1`); d = { id: t.id, raw: t.raw, height: t.height }; }
-    else d = await api(`/api/sample?n=${skip++}`);
     network = await api('/api/chain');
+    sample = false;
+    if (id) { const t = await api(`/api/tx/${id}?raw=1`); d = { id: t.id, raw: t.raw, height: t.height }; }
+    else {
+      try { d = await api(`/api/sample?n=${skip++}`); }
+      catch (e) {
+        if (e.status && e.status !== 404) throw e;
+        $('#pmsg').textContent = 'No payments on the chain yet. Signing a sample payment on your device…';
+        d = await signSample(network); sample = true;
+      }
+    }
     original = P.unhex(d.raw);
     raw = original.slice();
     flips = [];
     const t = P.decodeTx(original);
     keys = null;
     if (!t.mlPk) { const k = await api(`/api/keys/${t.from}`); keys = { ml: P.unhex(k.ml_dsa_65), slh: P.unhex(k.slh_dsa) }; }
-    $('#plink').textContent = `payment ${short(d.id, 6)}${d.height ? ` · block #${num(d.height)}` : ''} ↗`;
-    $('#plink').href = link.tx(d.id);
+    $('#plink').hidden = sample;
+    if (!sample) {
+      $('#plink').textContent = `payment ${short(d.id, 6)}${d.height ? ` · block #${num(d.height)}` : ''} ↗`;
+      $('#plink').href = link.tx(d.id);
+    }
     draw(); check();
   } catch (e) {
     $('#pmsg').textContent = e.message;
